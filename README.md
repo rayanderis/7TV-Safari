@@ -2,13 +2,34 @@
 
 Use 7TV emotes in Twitch chat on macOS. 7TV Safari is an unofficial Safari port of [7TV Web Extension 3](https://github.com/SevenTV/Extension). It supports the main channel page and popout chat. Each tab starts its own worker and gets two retries if startup fails.
 
+## Choose one installation method
+
+| Method | What you need | How long it lasts |
+| --- | --- | --- |
+| [1. Userscripts](#1-userscripts) · beta | Free Userscripts app and one script file | No 24-hour timer. Keep the file, extension and Twitch permission enabled. |
+| [2. Xcode](#2-xcode) · original r5 | Xcode, Node.js, Python and 7TV 3.1.27 resources | A local development build may need signing again. |
+
+Use only one method at a time. Both use the same r5 chat worker. The Safari toolbar diagnostics belong to the Xcode app.
+
+## 1. Userscripts
+
+No Xcode, Chrome, Terminal or paid Apple Developer membership is required for this method.
+
+1. Install [Userscripts for macOS](https://apps.apple.com/us/app/userscripts/id1463298887) from the Mac App Store. Open the app once, then enable **Userscripts** in **Safari → Settings → Extensions**.
+2. [Download 7TV-Safari.user.js](https://raw.githubusercontent.com/rayanderis/7TV-Safari/main/7TV-Safari.user.js). If Safari shows the code, Control-click the link here and choose **Download Linked File**. Keep the filename ending in `.user.js`. Remove any extra `.txt` extension.
+3. Open the **Userscripts** toolbar menu in Safari. Use the folder button to open its scripts folder in Finder. Move **7TV-Safari.user.js** into that folder. Keep a single copy there.
+4. Disable the Xcode 7TV extension and any other 7TV scripts. Visit [Twitch](https://www.twitch.tv/), allow Userscripts to **Always Allow** access on Twitch, and check that the script is enabled in its menu. Reload a live channel.
+5. Look for the [7TV Settings button](#open-7tv-settings-on-twitch) and emotes in active chat. Quit Safari with **Command-Q**, reopen it, and check the same channel again.
+
+**Why it stays installed.** Userscripts loads the saved file on matching Twitch pages. There is no expiry check or signing profile in the script. Safari’s [24-hour or quit limit](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) applies to **Add Temporary Extension**, which you should skip. Keep Userscripts installed and avoid one-time website permission. To update, replace the file and reload Twitch. To uninstall, remove the file.
+
+**Beta status.** Offline tests cover startup, duplicate detection and worker recovery. Live Twitch and Safari restart behavior with Userscripts still need confirmation. If chat stays unchanged, check the file extension, the selected scripts folder, site access and competing extensions. Page security restrictions can also prevent page scripts from running. Use the original Xcode method if necessary.
+
+## 2. Xcode
+
 **[Download source ZIP](https://github.com/rayanderis/7TV-Safari/archive/refs/heads/main.zip)** · [Troubleshooting](#troubleshooting) · [How it works](docs/DEVELOPMENT.md) · [Changes](CHANGELOG.md)
 
-| Release | Upstream version | Scope | Distribution |
-| --- | --- | --- | --- |
-| r5 | 7TV 3.1.27 | Twitch on macOS | Build locally with Xcode |
-
-## Before you start
+### Before you start
 
 - A Mac running macOS 15 or newer with Safari. The original r5 runtime was tested on Apple silicon with macOS 26.5 and Xcode 26.6. Other configurations may vary.
 - [Xcode](https://developer.apple.com/xcode/) with its first-launch setup complete. Add your Apple account under **Xcode → Settings → Accounts** and select a team available for Mac development.
@@ -17,7 +38,7 @@ Use 7TV emotes in Twitch chat on macOS. 7TV Safari is an unofficial Safari port 
 
 The download contains the Safari code and Xcode project. Setup copies 96 verified extension resources locally. It does not read browsing history, cookies, passwords, or Twitch credentials. Once built, 7TV Safari runs independently of Chrome.
 
-## Install
+### Build and install
 
 1. Unzip the download. Open Terminal, type `cd ` with a trailing space, drag the extracted folder into Terminal, and press Return.
 2. Run the setup command below. It installs the pinned TypeScript compiler, generates the Safari resources, runs the tests, and opens Xcode.
@@ -40,7 +61,7 @@ On a full Twitch channel page, click the **7TV logo in Twitch’s top navigation
 
 The 7TV Safari button in Safari’s own toolbar opens the connection and emote counters. Use the in-page logo to customize chat.
 
-## Check the result
+## Check the Xcode app
 
 Open a live channel first, then its popout chat. Click the 7TV Safari toolbar button in each tab. On a working stream the panel looks like this. Counts change with chat activity.
 
@@ -66,7 +87,7 @@ Quit and reopen Safari and load a live channel again to check persistence. Xcode
 
 ## Privacy and scope
 
-The manifest requests Twitch host access and active-tab access. The extension runs code in Twitch’s page, reads chat content, and contacts upstream emote and event services including 7TV, BetterTTV and FrankerFaceZ. The toolbar reads the current tab’s local status. 7TV Safari adds no analytics or native command interface. The Chrome onboarding wizard and automatic Chrome updates are omitted. Kick, YouTube and iOS are outside this release.
+The userscript runs in the page on HTTPS Twitch URLs and requests no privileged userscript APIs. The Xcode manifest requests Twitch host access and active-tab access. The extension runs code in Twitch’s page, reads chat content, and contacts upstream emote and event services including 7TV, BetterTTV and FrankerFaceZ. The toolbar reads the current tab’s local status. 7TV Safari adds no analytics or native command interface. The Chrome onboarding wizard and automatic Chrome updates are omitted. Kick, YouTube and iOS are outside this release.
 
 ## Credits and license
 

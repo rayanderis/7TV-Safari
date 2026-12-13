@@ -5,7 +5,8 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "setup": "python3 tools/prepare.py",
-    "test": "node tests/worker.cjs",
+    "test": "node tests/worker.cjs && node tests/userscript.cjs",
+    "userscript": "node tools/userscript.cjs",
     "build": "bash tools/build.sh"
   },
   "devDependencies": { "typescript": "6.0.3" }

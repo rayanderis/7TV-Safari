@@ -29,3 +29,9 @@ For a browser test, enable the locally signed app, open a live channel, and chec
 ## Updating upstream
 
 `tools/upstream.json` lists the only upstream resources copied into the generated Web directory. Review upstream changes and the license before changing the version. Recheck module names and the replacement boundaries in `tools/bundle.cjs`, then regenerate the expected hashes from a verified release. Review the generated output and run the browser test before changing the r5 reference hash. Do not commit the generated Web directory, signing identities or Xcode user data.
+
+## Rebuild the Userscripts file
+
+After generating Safari/Web with the pinned 3.1.27 inputs, run `npm run userscript` from the repository root, then `npm test`. The generator checks the r5 runtime and resource hashes. Commit the generated file alongside changes to the generator. A clean rebuild should yield an identical file.
+
+The script runs in the page context at document start to capture Worker. Once a body exists it inserts the style and startup marker. The original r5 code then loads the embedded worker. The offline document tests stub the Twitch application entry point. Simulated dates check the script's own startup logic only. For a release check, disable the native port, verify the in-page settings and emotes in live and popout chat, quit Safari, and repeat after reopening and again the next day.
