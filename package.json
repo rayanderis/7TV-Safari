@@ -1,0 +1,12 @@
+{
+  "name": "7tv-safari",
+  "private": true,
+  "version": "3.1.27-r5",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "python3 tools/prepare.py",
+    "test": "node tests/worker.cjs",
+    "build": "bash tools/build.sh"
+  },
+  "devDependencies": { "typescript": "6.0.3" }
+}

@@ -1,0 +1,60 @@
+{
+  "action": {
+    "default_icon": "icon/icon-128.png",
+    "default_popup": "status.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.twitch.tv/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "css": [
+        "assets/seventv.style.3.1.27.css"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "*://*.twitch.tv/*"
+      ],
+      "js": [
+        "chat.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "description": "Unofficial Safari port of 7TV for Twitch. Modified for per-tab workers and startup recovery.",
+  "host_permissions": [
+    "*://*.twitch.tv/*"
+  ],
+  "icons": {
+    "128": "icon/icon-128.png",
+    "16": "icon/icon-16.png",
+    "48": "icon/icon-48.png"
+  },
+  "manifest_version": 3,
+  "name": "7TV Safari",
+  "permissions": [
+    "activeTab"
+  ],
+  "version": "3.1.27",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "*://*.twitch.tv/*"
+      ],
+      "resources": [
+        "assets/*",
+        "fonts/*",
+        "icon/*",
+        "worker.js",
+        "index.html",
+        "logo.svg"
+      ]
+    }
+  ]
+}
